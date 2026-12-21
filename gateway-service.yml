@@ -1,0 +1,66 @@
+server:
+  port: 8080
+
+spring:
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      default-filters:
+        - AuthenticationFilter
+      httpclient:
+        response-timeout: 5s
+        connect-timeout: 1000
+      routes:
+        - id: admin-service-route
+          uri: lb://admin-service
+          predicates:
+            - Path=/api/v1/admin/**
+        - id: member-service-route
+          uri: lb://member-service
+          predicates:
+            - Path=/api/v1/members/**
+          filters:
+            - name: AddRequestHeader
+              args:
+                name: X-Request-Source
+                value: gateway-service
+            - AddResponseHeader=X-Response-Source, gateway-service
+        - id: product-service-route
+          uri: lb://product-service
+          predicates:
+            - Path=/api/v1/products/**
+          filters:
+            - name: Retry
+              args:
+                retries: 3
+                statuses: BAD_GATEWAY,SERVICE_UNAVAILABLE,GATEWAY_TIMEOUT
+                methods: GET
+                backoff:
+                  firstBackoff: 100ms
+                  maxBackoff: 500ms
+                  factor: 2
+                  basedOnPreviousValue: true
+        - id: order-service-route
+          uri: lb://order-service
+          predicates:
+            - Path=/api/v1/orders/**
+        - id: some-slow-service-route
+          uri: lb://some-slow-service
+          predicates:
+            - Path=/api/v1/slow-service/**
+          metadata:
+            response-timeout: 10000
+            connect-timeout: 2000
+
+jwt:
+  secret: ${JWT_SECRET:local-development-only-secret-change-me-32bytes}
+
+security:
+  required-roles:
+    - path: /api/v1/admin/**
+      role: ADMIN
+    - path: /api/v1/orders/**
+      role: USER
