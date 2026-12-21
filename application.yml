@@ -1,4 +1,4 @@
-# Gateway와 Member가 공통으로 사용하는 Consul 설정
+# Gateway와 Member가 공통으로 사용하는 설정
 spring:
   cloud:
     consul:
@@ -8,13 +8,6 @@ spring:
         health-check-path: /actuator/health
         health-check-interval: 15s
         instance-id: ${spring.application.name}:${random.value}
-  kafka:
-    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
-
-# 실제 비밀 값은 JWT_SECRET 환경 변수로 전달한다.
-jwt:
-  secret: ${JWT_SECRET:local-development-only-secret-change-me-32bytes}
-
 management:
   endpoints:
     web:

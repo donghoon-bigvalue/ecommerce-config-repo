@@ -1,0 +1,15 @@
+# 모든 서비스의 운영 환경 공통 설정
+logging:
+  level:
+    root: INFO
+
+spring:
+  cloud:
+    consul:
+      host: ${CONSUL_HOST}
+      port: ${CONSUL_PORT:8500}
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS}
+
+jwt:
+  secret: ${JWT_SECRET}
