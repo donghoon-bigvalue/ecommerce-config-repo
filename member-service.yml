@@ -15,3 +15,12 @@ spring:
 
 jwt:
   expiration-ms: 86400000
+
+member:
+  greeting: "Config Server에서 가져온 인사말 v1"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, refresh, busrefresh
