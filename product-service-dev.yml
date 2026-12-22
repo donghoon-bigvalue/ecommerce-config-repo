@@ -1,0 +1,17 @@
+spring:
+  kafka:
+    consumer:
+      group-id: product-inventory-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        "[spring.json.trusted.packages]": com.ecommerce.product.event
+        "[spring.json.use.type.headers]": false
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      properties:
+        acks: all
+        "[enable.idempotence]": true
+        "[spring.json.add.type.headers]": false
