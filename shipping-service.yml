@@ -2,24 +2,20 @@ server:
   port: 8084
 
 spring:
-  cloud:
-    function:
-      definition: onOrderPaid
-    stream:
-      kafka:
-        binder:
-          brokers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
-        bindings:
-          onOrderPaid-in-0:
-            consumer:
-              enable-dlq: true
-              dlq-name: error.ecommerce.orders.paid.shipping-service-group
-      bindings:
-        onOrderPaid-in-0:
-          destination: ecommerce.orders.paid
-          group: shipping-service-group
-          consumer:
-            max-attempts: 4
-            back-off-initial-interval: 100
-            back-off-multiplier: 2.0
-            back-off-max-interval: 1000
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: shipping-service-group
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        "[spring.json.trusted.packages]": com.ecommerce.shipping.event
+        "[spring.json.value.default.type]": com.ecommerce.shipping.event.OrderPaidEvent
+        "[spring.json.use.type.headers]": false
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+    listener:
+      ack-mode: record

@@ -2,11 +2,12 @@ server:
   port: 8083
 
 spring:
-  cloud:
-    stream:
-      kafka:
-        binder:
-          brokers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
-      bindings:
-        orderPaidEventProducer-out-0:
-          destination: ecommerce.orders.paid
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      properties:
+        acks: all
+        "[enable.idempotence]": true
+        "[spring.json.add.type.headers]": false
