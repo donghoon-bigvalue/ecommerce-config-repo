@@ -1,12 +1,12 @@
 spring:
   datasource:
-    url: jdbc:h2:mem:memberdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
-    driver-class-name: org.h2.Driver
-    username: sa
-    password:
+    url: jdbc:postgresql://localhost:5437/memberdb
+    driver-class-name: org.postgresql.Driver
+    username: memberapp
+    password: memberpass
   jpa:
     hibernate:
-      ddl-auto: create-drop
+      ddl-auto: update
 
 member:
   greeting: "Hello, Dev Member!"

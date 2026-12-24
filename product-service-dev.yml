@@ -1,4 +1,14 @@
 spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5435/productdb
+    driver-class-name: org.postgresql.Driver
+    username: productapp
+    password: productpass
+  jpa:
+    hibernate:
+      ddl-auto: update
+  elasticsearch:
+    uris: ${ELASTICSEARCH_URIS:http://localhost:9200}
   kafka:
     consumer:
       group-id: product-inventory-group
