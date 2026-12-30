@@ -2,10 +2,6 @@
 server:
   port: 8081
 
-spring:
-  jpa:
-    open-in-view: false
-
 jwt:
   expiration-ms: 86400000
 

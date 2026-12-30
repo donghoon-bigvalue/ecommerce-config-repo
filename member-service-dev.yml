@@ -1,12 +1,11 @@
 spring:
-  datasource:
-    url: jdbc:postgresql://localhost:5437/memberdb
-    driver-class-name: org.postgresql.Driver
+  r2dbc:
+    url: r2dbc:postgresql://localhost:5437/memberdb
     username: memberapp
     password: memberpass
-  jpa:
-    hibernate:
-      ddl-auto: update
+  sql:
+    init:
+      mode: always # schema.sql 실행 (R2DBC에는 ddl-auto가 없음)
 
 member:
   greeting: "Hello, Dev Member!"
