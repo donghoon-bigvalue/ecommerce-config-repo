@@ -3,9 +3,12 @@ spring:
     url: r2dbc:postgresql://localhost:5437/memberdb
     username: memberapp
     password: memberpass
-  sql:
-    init:
-      mode: always # schema.sql 실행 (R2DBC에는 ddl-auto가 없음)
+  flyway: # Flyway는 JDBC로만 동작하므로 별도의 접속 정보가 필요
+    url: jdbc:postgresql://localhost:5437/memberdb
+    user: memberapp
+    password: memberpass
+    baseline-on-migrate: true # 이미 테이블이 있는 DB에도 적용
+    baseline-version: 0 # 기존 DB에서도 V1부터 실행
 
 member:
   greeting: "Hello, Dev Member!"
